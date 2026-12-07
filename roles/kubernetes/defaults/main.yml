@@ -28,7 +28,7 @@ kube_control_plane_resources:
 # DNS upstreams for CoreDNS and dnsPolicy=Default pods (kubelet resolvConf). Not systemd-resolved's list: that
 # includes Tailscale MagicDNS (100.100.100.100, fd7a:115c:a1e0::53); the IPv6 one is unreachable from the
 # IPv4-only pod network (CoreDNSForwardHealthcheckFailureCount) and nothing in the cluster resolves *.ts.net.
-kube_pod_dns_upstreams: [192.168.1.254, 4.2.2.2]
+kube_pod_dns_upstreams: [192.168.68.1, 1.1.1.1]
 kube_pod_resolv_conf: /etc/kubernetes/resolv.conf
 # CoreDNS (kubeadm addon): 2 replicas so a restart/rollout never leaves pods without DNS. "kubeadm upgrade" resets the Deployment;
 # re-running this role puts it back.
